@@ -1,0 +1,35 @@
+services:
+  coding-webui:
+    build: .
+    image: coding-webui:latest
+    container_name: coding-webui
+    restart: unless-stopped
+    # Linux/VPS host networking preserves the real loopback peer used by the
+    # local-only auth boundary and keeps the app off public interfaces.
+    network_mode: host
+    # Mount the host's Claude + Codex state so the container can discover & drive
+    # sessions using the machine's existing auth (single-user, host-local model).
+    volumes:
+      - ${HOME}/.claude:/root/.claude:rw
+      - ${HOME}/.codex:/root/.codex:rw
+      # Stored Codex rollouts retain their original absolute path.
+      - ${HOME}/.codex:${HOME}/.codex:rw
+      # Claude Code binary: it's a self-contained ELF that self-manages versions under
+      # ~/.local/share/claude. Mount the launcher + the share dir so it runs in-container.
+      - ${HOME}/.local/bin/claude:/root/.local/bin/claude:ro
+      - ${HOME}/.local/share/claude:/root/.local/share/claude:ro
+      # Mount the configured workspace at its original absolute path so stored
+      # Codex sessions keep working inside the container.
+      - ${WORKSPACE_DIR:-${HOME}/projects}:${WORKSPACE_DIR:-${HOME}/projects}:rw
+    environment:
+      # codex is installed in the image; claude is mounted onto the PATH below.
+      - PATH=/usr/local/bin:/usr/bin:/bin:/root/.local/bin
+      - HOST=127.0.0.1
+      - PORT=4173
+      - LOG_LEVEL=info
+      - REFRESH_MS=5000
+      - PUBLIC_HOST=${PUBLIC_HOST:-}
+      - WEBUI_USERNAME=${WEBUI_USERNAME:-admin}
+      - WEBUI_PASSWORD=${WEBUI_PASSWORD:-}
+      - WEBUI_ALLOWED_ROOTS=${WORKSPACE_DIR:-${HOME}/projects}
+      - WEBUI_ATTACHMENT_DIR=${HOME}/.codex/attachments/coding-webui

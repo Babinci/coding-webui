@@ -1,0 +1,34 @@
+{
+  "name": "coding-webui-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified dashboard backend: lists and drives running Codex + Claude Code sessions.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:access": "tsx scripts/access-policy-smoke.ts",
+    "test:access-integration": "npm run build && tsx scripts/access-integration-smoke.ts",
+    "test:native-contract": "tsx scripts/native-dictation-smoke.ts",
+    "test:codex-parse": "tsx scripts/codex-parse-smoke.ts",
+    "test:resources": "tsx scripts/resource-smoke.ts",
+    "test:attachments": "tsx scripts/attachment-smoke.ts",
+    "test:appserver": "tsx scripts/appserver-smoke.ts",
+    "test:smoke": "tsx scripts/ws-drive-test.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.3",
+    "@fastify/websocket": "^11.0.2",
+    "fastify": "^5.11.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "coding-webui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified web UI for Codex + Claude Code sessions.",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "build": "npm --prefix web run build && npm --prefix server run build",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "dev:test": "npm --prefix web run dev:test",
+    "password:set": "bash scripts/set-password.sh",
+    "start": "npm --prefix server start",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix web run typecheck",
+    "test:codex-parse": "npm --prefix server run test:codex-parse",
+    "test:e2e": "npm run typecheck && npm --prefix server run test:access && npm --prefix server run test:access-integration && npm --prefix server run test:native-contract && npm run test:codex-parse && npm --prefix server run test:resources && npm --prefix server run test:attachments",
+    "test:appserver": "npm --prefix server run test:appserver",
+    "test:mobile": "bash mobile/scripts/test.sh",
+    "test:browser-contract": "node --check web/e2e/browser-smoke.mjs",
+    "mobile:build": "cd mobile && ./gradlew lintDebug assembleDebug",
+    "test:ci": "npm run test:e2e && npm run test:mobile && npm run test:browser-contract && npm run build",
+    "test:all": "npm run test:ci && npm run test:appserver",
+    "test:drive": "npm --prefix server run test:smoke"
+  }
+}

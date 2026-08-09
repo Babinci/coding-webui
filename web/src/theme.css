@@ -1,0 +1,93 @@
+/* Neutral Codex-style tokens. */
+:root {
+  --bg: #171717;
+  --surface: #202020;
+  --surface-2: #2A2A2A;
+  --surface-3: #333333;
+  --border: #303030;
+  --border-strong: #494949;
+  --text: #F2F2F2;
+  --text-muted: #AAAAAA;
+  --text-faint: #777777;
+  --accent: #F2F2F2;
+  --codex-accent: #F2F2F2;
+  --accent-contrast: #171717;
+  --accent-glow: rgba(242, 242, 242, 0.16);
+  --success: #3DDC97;
+  --warn: #F5A524;
+  --danger: #FF6B6B;
+
+  --radius-panel: 10px;
+  --radius-input: 8px;
+  --radius-chip: 6px;
+  --radius-pill: 999px;
+
+  --sidebar-w: 280px;
+  --sidebar-w-wide: 320px;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #FFFFFF;
+  --surface: #F7F7F7;
+  --surface-2: #EDEDED;
+  --surface-3: #E5E5E5;
+  --border: #E5E5E5;
+  --border-strong: #D0D0D0;
+  --text: #202020;
+  --text-muted: #6F6F6F;
+  --text-faint: #969696;
+  --accent: #202020;
+  --codex-accent: #202020;
+  --accent-contrast: #FFFFFF;
+  --accent-glow: rgba(32, 32, 32, 0.12);
+  color-scheme: light;
+}
+
+[data-agent='codex'] { --accent: var(--codex-accent); }
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+::selection { background: var(--accent-glow); }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: content-box; }
+
+/* highlight.js theme (compact github-dark-ish) */
+.hljs { color: #c9d1d9; background: transparent; }
+.hljs-comment, .hljs-quote { color: #8b949e; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #ff7b72; }
+.hljs-string, .hljs-attr { color: #a5d6ff; }
+.hljs-number, .hljs-literal { color: #79c0ff; }
+.hljs-title, .hljs-section, .hljs-name { color: #d2a8ff; }
+.hljs-variable, .hljs-template-variable { color: #ffa657; }
+.hljs-type, .hljs-class .hljs-title { color: #7ee787; }
+.hljs-meta { color: #8b949e; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
