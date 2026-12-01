@@ -5,7 +5,7 @@ This records the working setup and the failures observed while making Coding Web
 ## Working setup
 
 - Use Firefox on the tested BOOX. Chrome and Brave did not load ChatGPT correctly on this uncertified device, while Firefox did.
-- Open `https://codex.torquenode.win`. The server redirects plain HTTP to HTTPS because browser microphone APIs require a secure context.
+- Open `https://codex.example.com`. The server redirects plain HTTP to HTTPS because browser microphone APIs require a secure context.
 - Enter the Coding WebUI username and password in Firefox's native authentication prompt.
 - Open a Codex session and use the microphone in the composer. Dictation uses the mounted Codex login and App Server realtime WebRTC; it does not require an OpenAI API key or local GPU.
 
